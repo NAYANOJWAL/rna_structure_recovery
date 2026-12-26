@@ -1,0 +1,9 @@
+rule_order,rule_name,input_rows,kept_rows,rejected_rows
+1,non_empty_fields,28370,28370,0
+2,valid_acgu_bases,28370,27366,1004
+3,equal_lengths,27366,27366,0
+4,nested_dot_bracket,27366,24733,2633
+5,valid_pairs_and_hairpins,24733,7002,17731
+6,length_30_to_120,7002,5703,1299
+7,deduplicate_sequences,5703,5703,0
+8,feature_extraction,5703,5703,0
