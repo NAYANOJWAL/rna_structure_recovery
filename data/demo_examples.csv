@@ -1,0 +1,5 @@
+example_name,case_id,rna_id,source_db,site_type,wt_sequence,target_structure,mutation_pos_1based,ref_base,alt_base,expected_outcome,expected_edits
+exact_paired,bpRNA_CRW_16602__paired,bpRNA_CRW_16602,CRW,paired,AACUUGGUGGCUAUAGCAAAAAUGAAACACCCGAUCUCAUUUCGAACUCGGAAGUGAA,.....((((..................)))).....(((((((.......))))))).,52,A,G,exact_match,39:G;55:C
+exact_unpaired_or_cascade,bpRNA_RFAM_10119__unpaired,bpRNA_RFAM_10119,RFAM,unpaired,GGCUCAAUGAUUUCAACCAGUCAUUCUUGAUAUAUACGCUAUUCUGAUUGCUGCUGUUGAAAAAAAUAUCCAUGAGAGCA,.((((.(((.((((((((((.((.((..((((.......))))..)).)))))..)))))))........)))..)))).,28,U,A,exact_match,29:C;43:G
+partial_recovery,bpRNA_SPR_135__unpaired,bpRNA_SPR_135,SPR,unpaired,GUUUCCGUAGUGUAGCGGUUAUCACGUGUGCUUCACACGCACAAGGUCCCCGGUUCGAACCCGGGCGGGAACACCA,(((((((..(((..........))).(((((.......))))).....(((((.......))))))))))))....,16,C,G,partial_recovery,15:U;27:G;43:C
+already_matches,bpRNA_SRP_352__unpaired,bpRNA_SRP_352,SRP,unpaired,AAUGCGUUAGGCUGGUUUCACAGAGCUGCGAGAACCUCACGCUCUACACAGUGUAAGGAUUACA,....(.(((.((((((.....(((((.(.(((...))).)))))))).)))).))).)......,35,C,G,already_matches,
