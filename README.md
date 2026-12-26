@@ -2,6 +2,8 @@
 
 This project measures how single-letter mutations damage RNA secondary structures and searches for small compensatory edits that restore the original fold. Because biological adaptation cannot simply erase an initiating mutation, the search keeps the mutated site locked and looks for up to 3 additional base substitutions within a fixed budget of 128 thermodynamic folds.
 
+**Live Interactive App:** https://helixpatch.streamlit.app/
+
 ## Core Capabilities
 
 1. **Mutation Vulnerability Profiling:** Curates the `bpRNA-1m(90)` dataset down to `5,703` clean nested RNAs (`30–120 nt`) and runs an exhaustive `3L` single-mutation scan across a `1,200`-RNA stratified cohort (`287,379` mutant folds).
@@ -78,6 +80,8 @@ We separate the `695` harmless Eval mutations (`D0 = 0`) before scoring recovery
 | Random Search | 25.63% (313) | 45.05% (550) | 70.68% | 0.014 | 106.32 |
 
 ## Live Recovery Studio and Scope Limits
+
+Access the deployed studio online at **https://helixpatch.streamlit.app/** or start it locally:
 
 Start the interactive app locally:
 
