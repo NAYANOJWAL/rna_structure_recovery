@@ -10,6 +10,10 @@ This project profiles how single-base mutations damage RNA secondary structures 
 - **Pre-Fold Structural Guidance (`92.87%` Exact Recovery):** Simple partner-flip rules miss unpaired disruptions (`0.00%` recovery) and wobble-triggered folding collapses. Ranking candidate edits by base-pair compatibility before folding achieves `92.87%` exact recovery (`97.79%` improved) in `16.76` mean fold calls, beating unguided beam search (`37.67%` in `96.07` calls) under the same `128`-fold cap.
 - **Large-Scale Profiling and Ensemble Checks:** Combines a `287,379`-mutant vulnerability scan across `1,200` `bpRNA-1m(90)` RNAs with partition-function ensemble stability checks and an interactive web studio.
 
+## Architecture
+
+![System Architecture](docs/system_architecture.png)
+
 ## Repository Structure
 
 ```text
@@ -32,7 +36,8 @@ rna_structure_recovery/
 │   ├── prepare_data.py           # Curates bpRNA-90 and builds 1,200-RNA cohort
 │   ├── run_mutation_scan.py      # Runs 3L scan and generates test cases
 │   ├── run_benchmark.py          # Runs benchmarks and stability audits
-│   └── generate_outputs.py       # Exports all 6 CSV tables and 6 PNG figures
+│   ├── generate_outputs.py       # Exports all 6 CSV tables and 6 PNG figures
+│   └── generate_architecture.py  # Draws the system architecture diagram
 ├── tests/
 │   └── test_core_logic.py        # Unit tests for parsing, locks, budget, ensembles
 ├── data/
@@ -42,7 +47,8 @@ rna_structure_recovery/
 │   └── figures/                  # 6 result PNG figures
 └── docs/
     ├── methodology.md            # Filtering rules, metrics, and algorithms
-    └── results_summary.md        # Main findings and scope
+    ├── results_summary.md        # Main findings and scope
+    └── system_architecture.png   # High-level pipeline overview diagram
 ```
 
 ## Setup and Commands
