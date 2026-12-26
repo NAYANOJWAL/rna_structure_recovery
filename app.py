@@ -356,16 +356,27 @@ def main():
         "RNA Structure Recovery Studio"
         "</div>"
         '<div style="font-size: 0.95rem; color: #475569; margin-bottom: 0.15rem;">'
-        "Profile single-nucleotide RNA folding damage and find minimal locked-mutation compensatory edits (K <= 3)."
+        "Profile single-nucleotide RNA folding damage and find minimal locked-mutation compensatory edits (K &le; 3)."
         "</div>"
         '<div style="font-size: 0.78rem; color: #64748B; margin-bottom: 0.4rem;">'
-        "ViennaRNA 2.7.2 &middot; 37.0 C &middot; dangles = 2 &middot; Search: Guided Beam (B = 128, W = 4)"
+        "ViennaRNA 2.7.2 &middot; 37.0 &deg;C &middot; dangles = 2 &middot; Guided Beam Search"
         "</div>",
         unsafe_allow_html=True,
     )
 
     demo_df = load_demo_examples()
     example_options = ["Custom RNA"] + list(demo_df["example_name"])
+    display_titles = {
+        "exact_paired": "Paired Stem Collapse",
+        "exact_unpaired_or_cascade": "Unpaired Loop Cascade",
+        "partial_recovery": "Multi-Stem Partial Rescue",
+        "already_matches": "Neutral Mutation",
+    }
+    label_map = {"Custom RNA": "Custom RNA"}
+    for _, row in demo_df.iterrows():
+        ex_name = str(row["example_name"])
+        prefix = display_titles.get(ex_name, ex_name)
+        label_map[ex_name] = f"{prefix} ({row['source_db']}, {len(str(row['wt_sequence']))} nt)"
 
     if "selected_example" not in st.session_state:
         first = demo_df.iloc[0]
@@ -396,6 +407,7 @@ def main():
         "Pre-loaded Example",
         example_options,
         key="selected_example",
+        format_func=lambda key: label_map.get(key, key),
         on_change=_on_example_change,
     )
 
